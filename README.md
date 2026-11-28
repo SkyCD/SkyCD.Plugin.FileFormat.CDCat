@@ -1,6 +1,6 @@
 # CdCat Hyper Catalog for SkyCD
 
-Open a Hyper's CD Catalog (.hcf) file as a read-only SkyCD catalog.
+Open an HCF (.hcf) catalog from Hyper's CD Catalog as a read-only SkyCD catalog.
 
 ## Install and use
 
@@ -8,7 +8,9 @@ In SkyCD 3, open **Options → Plugins → Browse**, search for **CdCat Hyper Ca
 
 ## Supported formats
 
-- [Hyper's CD Catalog and its HCF format](https://cdcat.sourceforge.net/web/uk/index_noframe.html)
+HCF (.hcf) is the application-specific catalog format used by Hyper's CD Catalog. [Hyper's CD Catalog homepage](https://cdcat.sourceforge.net/web/uk/index_noframe.html)
+
+The similarly named CDCat command-line CD indexer is a separate project. [CDCat homepage](https://cdcatalog.sourceforge.net)
 
 ## Run the tests
 
