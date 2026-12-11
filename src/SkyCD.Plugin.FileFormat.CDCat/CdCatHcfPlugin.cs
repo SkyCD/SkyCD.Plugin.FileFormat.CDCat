@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
+using SkyCD.SDK.Capabilities.Catalog;
 using SkyCD.SDK.Capabilities.FileFormats;
 using SkyCD.Plugin.FileFormat.CDCat.Parsing;
 
@@ -12,7 +16,7 @@ namespace SkyCD.Plugin.FileFormat.CDCat;
 /// <summary>
 /// File format capability plugin for importing CdCat .hcf (Hyper Catalog File) catalogs.
 /// </summary>
-public sealed class CdCatHcfPlugin : IFileFormatPluginCapability, IContentAwareFileFormatCapability
+public sealed class CdCatHcfPlugin : IFileReader, IContentAwareFileFormatCapability
 {
     public FileFormatDescriptor SupportedFormat =>
         new(
@@ -114,46 +118,41 @@ public sealed class CdCatHcfPlugin : IFileFormatPluginCapability, IContentAwareF
         }
     }
 
-    public Task<FileFormatReadResult> ReadAsync(
-        FileFormatReadRequest request,
-        CancellationToken cancellationToken = default)
+    public FileReadResult ReadAsync(string sourcePath, CancellationToken cancellationToken = default)
     {
-        try
-        {
-            var document = CdCatHcfParser.Parse(
-                request.Source,
-                CdCatHcfParser.DefaultMaxDecompressedBytes,
-                request.Progress,
-                cancellationToken);
-
-            return Task.FromResult(new FileFormatReadResult
-            {
-                Success = true,
-                Payload = document
-            });
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            return Task.FromResult(new FileFormatReadResult
-            {
-                Success = false,
-                Error = exception.Message
-            });
-        }
+        var metadata = new Dictionary<string, object?>(StringComparer.Ordinal);
+        return new FileReadResult(ReadRecordsAsync(sourcePath, metadata, cancellationToken), metadata.AsReadOnly());
     }
 
-    public Task<FileFormatWriteResult> WriteAsync(
-        FileFormatWriteRequest request,
-        CancellationToken cancellationToken = default)
+    private static async IAsyncEnumerable<CatalogRecord> ReadRecordsAsync(
+        string path,
+        Dictionary<string, object?> metadata,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        return Task.FromResult(new FileFormatWriteResult
+        cancellationToken.ThrowIfCancellationRequested();
+        await using var source = File.OpenRead(path);
+        var document = await Task.Run(() => CdCatHcfParser.Parse(
+            source,
+            CdCatHcfParser.DefaultMaxDecompressedBytes,
+            progress: null,
+            cancellationToken), cancellationToken).ConfigureAwait(false);
+
+        foreach (var row in document.Rows)
         {
-            Success = false,
-            Error = "CdCat (.hcf) export is not supported. Format is read-only."
-        });
+            cancellationToken.ThrowIfCancellationRequested();
+            yield return new CatalogRecord((string)row["nodeId"]!, (string)row["name"]!, row["kind"] switch
+            {
+                "media" => CatalogRecordKind.Media,
+                "folder" => CatalogRecordKind.Folder,
+                _ => CatalogRecordKind.File
+            })
+            {
+                ParentId = (string?)row["parentId"],
+                Size = long.Parse((string)row["sizeBytes"]!, CultureInfo.InvariantCulture),
+                Properties = (Dictionary<string, object?>)row["properties"]!
+            };
+        }
+
+        metadata["importSummary"] = document.Summary;
     }
 }
