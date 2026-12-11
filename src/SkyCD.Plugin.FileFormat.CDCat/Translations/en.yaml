@@ -1,0 +1,17 @@
+exceptions:
+  sky_cd:
+    plugin:
+      file_format:
+        cd_cat:
+          exceptions:
+            cd_cat_catalog_stream_exception: "The CdCat catalog stream is corrupt or unreadable."
+            cd_cat_decompression_limit_exception: "The decompressed CdCat catalog exceeds the {0}-byte limit."
+            cd_cat_empty_catalog_exception: "The CdCat catalog contains no media entries."
+            cd_cat_gzip_initialization_exception: "The CdCat catalog could not be opened for gzip decompression."
+            cd_cat_gzip_read_exception: "The CdCat catalog gzip stream is corrupt or unreadable."
+            cd_cat_header_read_exception: "The CdCat catalog header could not be read."
+            cd_cat_non_seekable_stream_exception: "The CdCat catalog stream does not support seeking."
+            cd_cat_truncated_header_exception: "The CdCat catalog is empty or truncated."
+            cd_cat_unsupported_version_exception: "This CdCat catalog version is unsupported. Versions up to 2.1 are supported."
+            cd_cat_xml_parse_exception: "The CdCat catalog XML could not be read."
+            cd_cat_xml_root_missing_exception: "The CdCat catalog XML is missing its root element."
