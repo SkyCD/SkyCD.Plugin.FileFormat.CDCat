@@ -160,7 +160,7 @@ public sealed class CdCatHcfParserTests
         var gzipBytes = CdCatTestHelper.CreateGzipXml("<datafile><catalog><media><unclosed>");
         using var stream = new MemoryStream(gzipBytes);
 
-        Assert.Throws<CdCatMalformedXmlException>(() => CdCatHcfParser.Parse(stream));
+        Assert.ThrowsAny<CdCatMalformedXmlException>(() => CdCatHcfParser.Parse(stream));
     }
 
     [Fact]
@@ -169,7 +169,7 @@ public sealed class CdCatHcfParserTests
         var corruptBytes = new byte[] { 0x1F, 0x8B, 0x08, 0x00, 0xFF, 0xFE, 0xFD };
         using var stream = new MemoryStream(corruptBytes);
 
-        Assert.Throws<CdCatCorruptFileException>(() => CdCatHcfParser.Parse(stream));
+        Assert.ThrowsAny<CdCatCorruptFileException>(() => CdCatHcfParser.Parse(stream));
     }
 
     [Fact]

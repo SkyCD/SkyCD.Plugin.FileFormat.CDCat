@@ -48,7 +48,7 @@ public static class CdCatHcfParser
             var read = stream.Read(header, 0, 2);
             if (read < 2)
             {
-                throw new CdCatCorruptFileException("File is empty or truncated.");
+                throw new CdCatTruncatedHeaderException();
             }
 
             isGzip = (header[0] == 0x1F && header[1] == 0x8B);
@@ -59,7 +59,7 @@ public static class CdCatHcfParser
             }
             else
             {
-                throw new CdCatCorruptFileException("Stream does not support seeking.");
+                throw new CdCatNonSeekableStreamException();
             }
         }
         catch (CdCatCorruptFileException)
@@ -68,7 +68,7 @@ public static class CdCatHcfParser
         }
         catch (Exception ex)
         {
-            throw new CdCatCorruptFileException(ex.Message);
+            throw new CdCatHeaderReadException(ex);
         }
 
         Stream decompressStream;
@@ -80,7 +80,7 @@ public static class CdCatHcfParser
             }
             catch (Exception ex)
             {
-                throw new CdCatCorruptFileException($"Failed to initialize GZip decompression: {ex.Message}");
+                throw new CdCatGzipInitializationException(ex);
             }
         }
         else
@@ -112,19 +112,19 @@ public static class CdCatHcfParser
         }
         catch (XmlException ex) when (ex.InnerException is InvalidDataException or IOException)
         {
-            throw new CdCatCorruptFileException(ex.InnerException.Message);
+            throw new CdCatCatalogStreamException(ex.InnerException);
         }
         catch (XmlException ex) when (isGzip && countingStream.Position == 0)
         {
-            throw new CdCatCorruptFileException($"GZip stream is corrupt or unreadable: {ex.Message}");
+            throw new CdCatGzipReadException(ex);
         }
         catch (XmlException ex)
         {
-            throw new CdCatMalformedXmlException(ex.Message);
+            throw new CdCatXmlParseException(ex);
         }
         catch (InvalidDataException ex)
         {
-            throw new CdCatCorruptFileException(ex.Message);
+            throw new CdCatCatalogStreamException(ex);
         }
         catch (CdCatDecompressionLimitException)
         {
@@ -132,7 +132,7 @@ public static class CdCatHcfParser
         }
         catch (Exception ex)
         {
-            throw new CdCatCorruptFileException(ex.Message);
+            throw new CdCatCatalogStreamException(ex);
         }
 
         progress?.Report(25);
@@ -141,7 +141,7 @@ public static class CdCatHcfParser
         var root = xmlDoc.DocumentElement;
         if (root is null)
         {
-            throw new CdCatMalformedXmlException("Catalog XML has no root element.");
+            throw new CdCatXmlRootMissingException();
         }
 
         string catalogVersion = "2.1";

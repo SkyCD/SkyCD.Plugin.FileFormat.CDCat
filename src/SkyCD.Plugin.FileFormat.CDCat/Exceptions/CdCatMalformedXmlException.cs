@@ -2,11 +2,5 @@ using System;
 
 namespace SkyCD.Plugin.FileFormat.CDCat.Exceptions;
 
-/// <summary>
-/// Thrown when CdCat XML structure contains invalid or unparseable XML syntax.
-/// </summary>
-public sealed class CdCatMalformedXmlException(string? details = null)
-    : InvalidOperationException(
-        string.IsNullOrWhiteSpace(details)
-            ? "CdCat catalog contains malformed XML content."
-            : $"CdCat catalog contains malformed XML content: {details}");
+public abstract class CdCatMalformedXmlException(string reason, Exception? innerException = null)
+    : InvalidOperationException($"CdCat catalog XML is malformed: {reason}", innerException);
