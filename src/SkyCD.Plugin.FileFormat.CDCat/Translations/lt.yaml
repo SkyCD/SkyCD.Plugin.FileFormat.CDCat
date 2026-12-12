@@ -12,6 +12,6 @@ exceptions:
             cd_cat_header_read_exception: "Nepavyko perskaityti „CdCat“ katalogo antraštės."
             cd_cat_non_seekable_stream_exception: "„CdCat“ katalogo sraute negalima keisti skaitymo vietos."
             cd_cat_truncated_header_exception: "„CdCat“ katalogas tuščias arba nepilnas."
-            cd_cat_unsupported_version_exception: "Ši „CdCat“ katalogo versija nepalaikoma. Palaikomos versijos iki 2.1 imtinai."
+            cd_cat_unsupported_version_exception: "„CdCat“ katalogo {0} versija nepalaikoma. Palaikomos versijos iki 2.1 imtinai."
             cd_cat_xml_parse_exception: "Nepavyko perskaityti „CdCat“ katalogo XML."
             cd_cat_xml_root_missing_exception: "„CdCat“ katalogo XML nėra šakninio elemento."

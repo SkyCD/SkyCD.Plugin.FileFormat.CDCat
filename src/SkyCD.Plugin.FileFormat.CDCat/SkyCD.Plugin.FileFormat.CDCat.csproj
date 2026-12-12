@@ -13,7 +13,7 @@
         <Description>Read-only import of CdCat .hcf hyper catalog files.</Description>
     </PropertyGroup>
     <PropertyGroup>
-        <Version>0.1.1</Version>
+        <Version>0.1.2</Version>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageProjectUrl>https://github.com/SkyCD/SkyCD.Plugin.FileFormat.CDCat</PackageProjectUrl>
