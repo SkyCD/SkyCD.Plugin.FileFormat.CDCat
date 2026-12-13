@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Humanizer;
 
 namespace SkyCD.Plugin.FileFormat.CDCat.Parsing;
 
@@ -48,10 +49,10 @@ public static partial class CdCatSizeParser
         var multiplier = unitPart switch
         {
             "byte" or "bytes" or "b" => 1.0,
-            "kb" or "kib" or "k" => 1024.0,
-            "mb" or "mib" or "m" => 1024.0 * 1024.0,
-            "gb" or "gib" or "g" => 1024.0 * 1024.0 * 1024.0,
-            "tb" or "tib" or "t" => 1024.0 * 1024.0 * 1024.0 * 1024.0,
+            "kb" or "kib" or "k" => 1.Kilobytes().Bytes,
+            "mb" or "mib" or "m" => 1.Megabytes().Bytes,
+            "gb" or "gib" or "g" => 1.Gigabytes().Bytes,
+            "tb" or "tib" or "t" => 1.Terabytes().Bytes,
             _ => 1.0
         };
 
