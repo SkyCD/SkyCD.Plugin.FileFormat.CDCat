@@ -17,6 +17,8 @@ public sealed class CdCatHcfParserTests
     [InlineData("1024", 1024L)]
     [InlineData("1.5 Kb", 1536L)]
     [InlineData("1,5 KB", 1536L)]
+    [InlineData("0,5 B", 1L)]
+    [InlineData("99999999999999 TB", long.MaxValue)]
     [InlineData("2.0 Mb", 2097152L)]
     [InlineData("1.0 Gb", 1073741824L)]
     [InlineData("1.0 Tb", 1099511627776L)]
