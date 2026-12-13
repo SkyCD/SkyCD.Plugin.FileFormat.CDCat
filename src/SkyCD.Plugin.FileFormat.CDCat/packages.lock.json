@@ -7,6 +7,20 @@
         "requested": "[3.0.0-alpha.69, 3.0.0-alpha.69]",
         "resolved": "3.0.0-alpha.69",
         "contentHash": "f66Qspm2xgDoM9WgdtcIHzlGk5rnu6z3zJ4FrkgwGVMHkX+mTOZIxmVjxKfeIQR8wLeL2rWCpLIGz06uaIbNXw=="
+      },
+      "SkyCD.Text.Formatting": {
+        "type": "Direct",
+        "requested": "[1.0.0, 1.0.0]",
+        "resolved": "1.0.0",
+        "contentHash": "jRX21qFUEcmetn6oPSZnAfHcKZpUWp/96tEvDBk8Fx4CFNf5u7Ni9+k7mwIsO7aKJdHzoZv1QwypajXnzKzuVA==",
+        "dependencies": {
+          "Humanizer.Core": "3.0.10"
+        }
+      },
+      "Humanizer.Core": {
+        "type": "Transitive",
+        "resolved": "3.0.10",
+        "contentHash": "yZIhtw8sYuvsONzQbZxWpR60tMWYHXoo0DL6nyOqSFiU5POjBTSEyWFpTQtJEZuy+oqiYTXKXY/Mjx7KnqIQFw=="
       }
     }
   }
