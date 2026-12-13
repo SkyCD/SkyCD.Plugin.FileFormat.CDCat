@@ -34,29 +34,21 @@ public static partial class CdCatSizeParser
         }
 
         var numberPart = match.Groups["num"].Value.Replace(',', '.');
-        if (!double.TryParse(numberPart, NumberStyles.Float | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var num))
+        var unit = match.Groups["unit"].Value.ToLowerInvariant() switch
         {
-            return 0L;
-        }
-
-        if (num < 0)
-        {
-            return 0L;
-        }
-
-        var unitPart = match.Groups["unit"].Value.Trim().ToLowerInvariant();
-
-        var multiplier = unitPart switch
-        {
-            "byte" or "bytes" or "b" => 1.0,
-            "kb" or "kib" or "k" => 1.Kilobytes().Bytes,
-            "mb" or "mib" or "m" => 1.Megabytes().Bytes,
-            "gb" or "gib" or "g" => 1.Gigabytes().Bytes,
-            "tb" or "tib" or "t" => 1.Terabytes().Bytes,
-            _ => 1.0
+            "kb" or "kib" or "k" => "KB",
+            "mb" or "mib" or "m" => "MB",
+            "gb" or "gib" or "g" => "GB",
+            "tb" or "tib" or "t" => "TB",
+            _ => "B"
         };
 
-        var calculated = num * multiplier;
+        if (!ByteSize.TryParse($"{numberPart} {unit}", CultureInfo.InvariantCulture, out var size))
+        {
+            return 0L;
+        }
+
+        var calculated = size.Bytes;
         if (calculated >= long.MaxValue)
         {
             return long.MaxValue;
