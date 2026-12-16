@@ -78,5 +78,3 @@ Not supported:
 
   The tests write their own synthetic `.hcf` files, so running them needs no Hyper's CD Catalog
   installation.
-
-Licensed under [MIT](LICENSE). Bundled dependencies keep their own licenses.
