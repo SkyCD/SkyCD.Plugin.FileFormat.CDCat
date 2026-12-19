@@ -1,4 +1,5 @@
 using System;
+using SkyCD.SDK.Models;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -118,13 +119,17 @@ public sealed class CdCatHcfPlugin : IFileReader, IContentAwareFileFormatCapabil
         }
     }
 
-    public FileReadResult ReadAsync(string sourcePath, CancellationToken cancellationToken = default)
+    public async Task ReadAsync(string sourcePath, ICatalog catalog, CancellationToken cancellationToken = default)
     {
         var metadata = new Dictionary<string, object?>(StringComparer.Ordinal);
-        return new FileReadResult(ReadRecordsAsync(sourcePath, metadata, cancellationToken), metadata.AsReadOnly());
+        await catalog.Items.ReplaceAsync(ReadRecordsAsync(sourcePath, metadata, cancellationToken), cancellationToken);
+        foreach (var (name, value) in metadata)
+        {
+            catalog.Properties[name] = value;
+        }
     }
 
-    private static async IAsyncEnumerable<CatalogRecord> ReadRecordsAsync(
+    private static async IAsyncEnumerable<CatalogItem> ReadRecordsAsync(
         string path,
         Dictionary<string, object?> metadata,
         [EnumeratorCancellation] CancellationToken cancellationToken)
@@ -140,11 +145,11 @@ public sealed class CdCatHcfPlugin : IFileReader, IContentAwareFileFormatCapabil
         foreach (var row in document.Rows)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            yield return new CatalogRecord((string)row["nodeId"]!, (string)row["name"]!, row["kind"] switch
+            yield return new CatalogItem((string)row["nodeId"]!, (string)row["name"]!, row["kind"] switch
             {
-                "media" => CatalogRecordKind.Media,
-                "folder" => CatalogRecordKind.Folder,
-                _ => CatalogRecordKind.File
+                "media" => CatalogItemKind.Media,
+                "folder" => CatalogItemKind.Folder,
+                _ => CatalogItemKind.File
             })
             {
                 ParentId = (string?)row["parentId"],
