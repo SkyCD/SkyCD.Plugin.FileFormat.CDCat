@@ -4,13 +4,13 @@
 [![Downloads](https://img.shields.io/github/downloads/SkyCD/SkyCD.Plugin.FileFormat.CDCat/total?style=flat-square)](https://github.com/SkyCD/SkyCD.Plugin.FileFormat.CDCat/releases)
 [![SkyCD v3.0+](https://img.shields.io/badge/SkyCD-v3.0%2B-blue?style=flat-square)](https://github.com/SkyCD/SkyCD/releases)
 
-# CdCat Hyper Catalog
+# CdCat Hyper Catalog Fileformats (readonly)
 
 This plugin lets SkyCD open catalogs made by [Hyper's CD Catalog](https://cdcat.sourceforge.net/web/uk/index_noframe.html),
 a media catalog program that keeps one file listing the discs and files you own, saved with the
 `.hcf` extension. With it installed, those catalog files appear in SkyCD as an ordinary catalog:
 you can browse the discs it recorded, search for entries, and see the details the catalog stored,
-such as sizes, dates and notes. Importing is read-only: SkyCD never changes the original file and
+such as sizes, dates and notes. Opening is read-only: SkyCD never changes the original file and
 cannot save this catalog format back. (The similarly named CDCat command-line CD indexer is a
 separate project: [CDCat homepage](https://cdcatalog.sourceforge.net).)
 
@@ -19,7 +19,7 @@ separate project: [CDCat homepage](https://cdcatalog.sourceforge.net).)
 ### From the SkyCD marketplace (recommended)
 
 1. Open SkyCD and go to **Options → Plugins**.
-2. Search for "CdCat Hyper Catalog" in the marketplace and choose **Install**.
+2. Search for "CdCat Hyper Catalog Fileformats (readonly)" in the marketplace and choose **Install**.
 3. SkyCD activates the plugin; restart is not required.
 
 ### Manual installation
