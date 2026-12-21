@@ -1,5 +1,6 @@
 using System;
-using SkyCD.SDK.Models;
+using SkyCD.SDK.Database.Catalog;
+using SkyCD.SDK.Database.Catalog.Items;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -8,8 +9,10 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
-using SkyCD.SDK.Capabilities.Catalog;
-using SkyCD.SDK.Capabilities.FileFormats;
+
+using SkyCD.SDK.FileFormats;
+using SkyCD.SDK.FileFormats.Detection;
+using SkyCD.SDK.FileFormats.Reading;
 using SkyCD.Plugin.FileFormat.CDCat.Parsing;
 
 namespace SkyCD.Plugin.FileFormat.CDCat;
@@ -17,7 +20,7 @@ namespace SkyCD.Plugin.FileFormat.CDCat;
 /// <summary>
 /// File format capability plugin for importing CdCat .hcf (Hyper Catalog File) catalogs.
 /// </summary>
-public sealed class CdCatHcfPlugin : IFileReader, IContentAwareFileFormatCapability
+public sealed class CdCatHcfPlugin : IFileReaderCapability, IContentAwareFileFormatCapability
 {
     public FileFormatDescriptor SupportedFormat =>
         new(
@@ -154,7 +157,7 @@ public sealed class CdCatHcfPlugin : IFileReader, IContentAwareFileFormatCapabil
             {
                 ParentId = (string?)row["parentId"],
                 Size = long.Parse((string)row["sizeBytes"]!, CultureInfo.InvariantCulture),
-                Properties = new SkyCD.SDK.Properties.PropertiesCollection((Dictionary<string, object?>)row["properties"]!)
+                Properties = new SkyCD.SDK.Database.Catalog.Properties.PropertiesCollection((Dictionary<string, object?>)row["properties"]!)
             };
         }
 

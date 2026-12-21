@@ -1,11 +1,11 @@
 using SkyCD.Testing;
 using System.Linq;
-using SkyCD.SDK.Models;
+using SkyCD.SDK.Database.Catalog.Items;
 using System.Threading.Tasks;
 using SkyCD.Plugin.FileFormat.CDCat.Exceptions;
 using SkyCD.Plugin.FileFormat.CDCat.Models;
-using SkyCD.SDK.Capabilities.Catalog;
-using SkyCD.SDK.Capabilities.FileFormats;
+
+using SkyCD.SDK.FileFormats.Reading;
 using SkyCD.TestSupport;
 using Xunit;
 
@@ -13,7 +13,7 @@ namespace SkyCD.Plugin.FileFormat.CDCat.Tests;
 
 public sealed class CdCatReaderTests
 {
-    private readonly IFileReader reader = new CdCatHcfPlugin();
+    private readonly IFileReaderCapability reader = new CdCatHcfPlugin();
 
     [Fact]
     public async Task ReadsGzipCatalogAsTypedRecords()
